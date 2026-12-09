@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ZIT DIESEL® — بطاقة الأعمال الرقمية</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0b0b0b;
+    --yellow: #ffcd05;
+    --yellow-dark: #e6b800;
+    --white: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e5e5e5;
+    --gray-300: #d4d4d4;
+    --gray-500: #737373;
+    --gray-600: #525252;
+    --gray-700: #404040;
+    --gray-800: #262626;
+    --gray-900: #171717;
+    --glass-bg: rgba(255,255,255,0.08);
+    --glass-border: rgba(255,255,255,0.15);
+    --radius-lg: 26px;
+    --radius-md: 20px;
+    --radius-sm: 12px;
+    --hero-radius: 36px;
+    --btn-height: 48px;
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--gray-100);
+    color: var(--black);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+    transition: background var(--transition), color var(--transition);
+  }
+
+  .app-wrap {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+  }
+
+  /* ===== DARK MODE (system preference) ===== */
+  @media (prefers-color-scheme: dark) {
+    body { background: var(--gray-900); color: var(--gray-100); }
+    :root {
+      --glass-bg: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.10);
+    }
+    .card, .phone-card, .branch-card { background: var(--gray-800); border-color: var(--gray-700); }
+    .share-section .share-btn { background: var(--gray-800); border-color: var(--gray-700); color: var(--gray-100); }
+    .footer { border-color: var(--gray-700); }
+    .lang-switch button { background: var(--gray-800); border-color: var(--gray-700); color: var(--gray-100); }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 0 0 var(--hero-radius) var(--hero-radius);
+    padding: 32px 20px 28px;
+    text-align: center;
+    overflow: hidden;
+    margin: 0 -16px;
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+  /* Yellow radial glow */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,205,5,0.25) 0%, rgba(255,205,5,0.08) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* Subtle grid lines fading downward */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 80%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  /* Logo */
+  .logo-ring {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--yellow);
+    box-shadow: 0 0 30px rgba(255,205,5,0.35), 0 0 60px rgba(255,205,5,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    overflow: hidden;
+    background: var(--black);
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .logo-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .logo-placeholder {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--yellow);
+    letter-spacing: 1px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 8vw, 40px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .hero h1 span { color: var(--yellow); }
+
+  .badge-yellow {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    max-width: 400px;
+    margin: 0 auto 16px;
+  }
+
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+  }
+  .hero-badge svg { width: 14px; height: 14px; stroke: var(--yellow); }
+
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--btn-height);
+    padding: 0 24px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+    min-width: 140px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .btn-yellow {
+    background: var(--yellow);
+    color: var(--black);
+  }
+  .btn-yellow:hover { background: var(--yellow-dark); box-shadow: 0 4px 20px rgba(255,205,5,0.3); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  /* Diagonal hazard stripe */
+  .hazard-stripe {
+    height: 14px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--yellow),
+      var(--yellow) 12px,
+      var(--black) 12px,
+      var(--black) 24px
+    );
+    border-radius: 0 0 var(--hero-radius) var(--hero-radius);
+    margin: 0 -16px 24px;
+    width: calc(100% + 32px);
+  }
+
+  /* ===== LANGUAGE SWITCH ===== */
+  .lang-switch {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .lang-switch button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--gray-300);
+    background: var(--white);
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lang-switch button:active { transform: scale(0.96); }
+  .lang-switch button.active {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--black);
+  }
+
+  /* ===== SECTION TITLES ===== */
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 28px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to left, var(--yellow), transparent);
+    border-radius: 2px;
+  }
+  [dir="ltr"] .section-title::after {
+    background: linear-gradient(to right, var(--yellow), transparent);
+  }
+
+  /* ===== PHONE CARDS ===== */
+  .phone-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: box-shadow var(--transition);
+  }
+  .phone-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+  .phone-info { flex: 1; min-width: 0; }
+  .phone-branch-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .phone-number {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-600);
+    direction: ltr;
+    text-align: right;
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  [dir="ltr"] .phone-number { text-align: left; }
+
+  .phone-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: transform var(--transition), background var(--transition);
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .icon-btn-call {
+    background: var(--yellow);
+    color: var(--black);
+  }
+  .icon-btn-call:hover { background: var(--yellow-dark); }
+  .icon-btn-wa {
+    background: #25d366;
+    color: var(--white);
+  }
+  .icon-btn-wa:hover { background: #1ebe5d; }
+
+  /* ===== SOCIAL TILES ===== */
+  .social-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .social-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 18px 8px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    transition: transform var(--transition), box-shadow var(--transition);
+    -webkit-tap-highlight-color: transparent;
+    min-height: 90px;
+  }
+  .social-tile:active { transform: scale(0.96); }
+  .social-tile svg { width: 26px; height: 26px; }
+  .social-tile:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+
+  .tile-website {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 12px;
+    min-height: 56px;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 15px;
+  }
+  .tile-website svg { width: 22px; height: 22px; }
+
+  .tile-facebook { background: #1877f2; }
+  .tile-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .tile-tiktok { background: #010101; }
+  .tile-linkedin { background: #0a66c2; }
+
+  /* ===== BRANCH CARDS ===== */
+  .branch-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 16px;
+    transition: box-shadow var(--transition);
+  }
+  .branch-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+
+  .map-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--gray-200);
+    overflow: hidden;
+  }
+  .map-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .map-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gray-500);
+    background: var(--gray-200);
+    z-index: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .map-wrap iframe {
+      filter: invert(.9) hue-rotate(180deg) saturate(.8);
+    }
+    .map-wrap { background: var(--gray-700); }
+    .map-fallback { background: var(--gray-700); color: var(--gray-300); }
+  }
+
+  .branch-body { padding: 16px; }
+  .branch-name {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  .branch-phone {
+    font-size: 14px;
+    color: var(--gray-600);
+    direction: ltr;
+    text-align: right;
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+  }
+  [dir="ltr"] .branch-phone { text-align: left; }
+
+  .branch-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .branch-btns .btn {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    font-size: 13px;
+    padding: 0 12px;
+    border-radius: 12px;
+  }
+  .branch-btns .btn svg { width: 16px; height: 16px; }
+  .btn-sm-yellow {
+    background: var(--yellow);
+    color: var(--black);
+  }
+  .btn-sm-yellow:hover { background: var(--yellow-dark); }
+  .btn-sm-dark {
+    background: var(--gray-800);
+    color: var(--white);
+  }
+  .btn-sm-dark:hover { background: var(--gray-900); }
+  .btn-sm-call {
+    background: var(--white);
+    color: var(--black);
+    border: 1.5px solid var(--gray-300);
+  }
+  .btn-sm-call:hover { border-color: var(--yellow); }
+
+  @media (prefers-color-scheme: dark) {
+    .btn-sm-call { background: var(--gray-700); color: var(--gray-100); border-color: var(--gray-600); }
+    .btn-sm-call:hover { border-color: var(--yellow); }
+  }
+
+  /* ===== SHARE SECTION ===== */
+  .share-section {
+    display: flex;
+    gap: 10px;
+    margin: 24px 0;
+  }
+  .share-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 70px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    color: var(--black);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .share-btn:active { transform: scale(0.96); }
+  .share-btn svg { width: 22px; height: 22px; }
+  .share-btn:hover { border-color: var(--yellow); box-shadow: 0 2px 12px rgba(255,205,5,0.15); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 24px 0 16px;
+    border-top: 1.5px solid var(--gray-200);
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--gray-500);
+    line-height: 1.8;
+  }
+  .footer strong { color: var(--yellow); font-weight: 800; letter-spacing: 1px; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--gray-900);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.35s;
+    z-index: 1000;
+    pointer-events: none;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* ===== MODAL (QR) ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    padding: 20px;
+  }
+  .modal-overlay.open { opacity: 1; visibility: visible; }
+  .modal-box {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px 24px;
+    text-align: center;
+    max-width: 320px;
+    width: 100%;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .modal-overlay.open .modal-box { transform: scale(1); }
+  @media (prefers-color-scheme: dark) {
+    .modal-box { background: var(--gray-800); }
+    .modal-box h3 { color: var(--gray-100); }
+    .modal-close { color: var(--gray-300); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--gray-500);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background var(--transition);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .modal-close:hover { background: var(--gray-200); }
+  [dir="rtl"] .modal-close { right: auto; left: 14px; }
+
+  .modal-box h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--black);
+  }
+  #qr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    margin-bottom: 12px;
+  }
+  #qr-container canvas, #qr-container img { border-radius: 8px; }
+  .qr-url {
+    font-size: 11px;
+    color: var(--gray-500);
+    word-break: break-all;
+    direction: ltr;
+  }
+
+  /* ===== FADE-IN ANIMATION ===== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s cubic-bezier(0.4,0,0.2,1), transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .fade-in { opacity: 1; transform: none; }
+    .logo-ring { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Small screens */
+  @media (max-width: 380px) {
+    .hero { padding-left: 20px; padding-right: 20px; }
+    .hero-btns { flex-direction: column; align-items: stretch; }
+    .hero-btns .btn { width: 100%; }
+    .social-grid { grid-template-columns: 1fr 1fr; }
+    .tile-website { grid-column: 1 / -1; }
+    .branch-btns .btn { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-wrap">
+
+  <!-- Language Switch -->
+  <div class="lang-switch" id="lang-switch">
+    <button type="button" id="btn-ar" class="active" aria-label="العربية">🇩🇿 عربي</button>
+    <button type="button" id="btn-fr" aria-label="Français">🇫🇷 Français</button>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero fade-in" id="hero">
+    <div class="logo-ring" id="logo-ring">
+      <!-- Logo will be injected from CONFIG -->
+    </div>
+    <h1 id="brand-name">ZIT <span>DIESEL</span>®</h1>
+    <div class="badge-yellow" id="hero-badge">شريككم في عالم السيارات</div>
+    <p class="hero-desc" id="hero-desc"></p>
+    <div class="hero-badges">
+      <span class="hero-badge" id="badge-year">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="badge-year-text">منذ 2000</span>
+      </span>
+      <span class="hero-badge" id="badge-branches">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="badge-branches-text">3 فروع</span>
+      </span>
+    </div>
+    <div class="hero-btns">
+      <a href="#phones" class="btn btn-yellow" id="btn-hero-call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span id="hero-call-text">اتصل بنا</span>
+      </a>
+      <a href="#branches" class="btn btn-outline" id="btn-hero-loc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="hero-loc-text">مواقعنا</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hazard stripe -->
+  <div class="hazard-stripe" aria-hidden="true"></div>
+
+  <!-- ===== PHONE NUMBERS ===== -->
+  <h2 class="section-title fade-in" id="phones-title">أرقام الهواتف</h2>
+  <div id="phones-list"></div>
+
+  <!-- ===== SOCIAL LINKS ===== -->
+  <h2 class="section-title fade-in" id="social-title">روابط التواصل</h2>
+  <div class="social-grid fade-in" id="social-grid"></div>
+
+  <!-- ===== BRANCHES & MAPS ===== -->
+  <h2 class="section-title fade-in" id="branches-title">Nos agences – مواقعنا</h2>
+  <div id="branches-list"></div>
+
+  <!-- ===== SHARE ===== -->
+  <div class="share-section fade-in" id="share-section">
+    <button type="button" class="share-btn" id="btn-share" aria-label="مشاركة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      <span id="share-text">مشاركة</span>
+    </button>
+    <button type="button" class="share-btn" id="btn-copy" aria-label="نسخ الرابط">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span id="copy-text">نسخ الرابط</span>
+    </button>
+    <button type="button" class="share-btn" id="btn-qr" aria-label="رمز QR">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><line x1="21" y1="14" x2="21" y2="21"/><line x1="14" y1="21" x2="21" y2="21"/></svg>
+      <span id="qr-text">رمز QR</span>
+    </button>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer fade-in" id="footer">
+    <strong>ZIT DIESEL®</strong><br>
+    <span id="footer-copy"></span>
+  </footer>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- QR Modal -->
+<div class="modal-overlay" id="qr-modal" role="dialog" aria-modal="true" aria-label="رمز QR">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="qr-modal-close" aria-label="إغلاق">&times;</button>
+    <h3 id="qr-modal-title">امسح الرمز</h3>
+    <div id="qr-container"></div>
+    <div class="qr-url" id="qr-url"></div>
+  </div>
+</div>
+
+<!-- QR Library (cdnjs, fixed version) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+/* ============================================================
+   CONFIG — EDIT EVERYTHING HERE, NO DESIGN CHANGES NEEDED
+   ============================================================
+   • To change a phone number: edit the `phone` field of the branch.
+     Format: local Algerian number starting with 0 (e.g. "0662067447").
+     The international format (+213...) is generated automatically.
+   • To change map coordinates: edit `mapsQuery` (e.g. "27.87,-0.28"
+     or a place name). Or set `mapsUrl` / `embedUrl` to override.
+   • To change social links: edit the `links` object.
+   • To add a branch: add one object to the `branches` array.
+   • To change texts: edit the `text` object (ar/fr).
+   ============================================================ */
+
+var CONFIG = {
+  name: "ZIT DIESEL®",
+  logo: "",  /* Put a base64 data-URI here, or a URL to the logo image. Leave empty to show text fallback. */
+  year: 2000,
+
+  links: {
+    website:   "https://zitdiesel.com/",
+    facebook:  "https://www.facebook.com/profile.php?id=61557974900162",
+    instagram: "https://www.instagram.com/zitdiesel",
+    tiktok:    "https://www.tiktok.com/@zit.diesel",
+    linkedin:  ""  /* Leave empty to hide LinkedIn tile */
+  },
+
+  branches: [
+    {
+      ar: "تمنراست – تهقارت",
+      fr: "Tamanrasset – Tahaggart",
+      phone: "0662067447",      /* local format — international auto-generated */
+      whatsapp: true,           /* show WhatsApp button */
+      mapsQuery: "ZIT DIESEL Tamanrasset Tahaggart",
+      mapsUrl: "",              /* optional override */
+      embedUrl: ""              /* optional override */
+    },
+    {
+      ar: "تمنراست – تيهقوين",
+      fr: "Tamanrasset – Tihagouine",
+      phone: "0670272020",
+      whatsapp: true,
+      mapsQuery: "ZIT DIESEL Tamanrasset Tihagouine",
+      mapsUrl: "",
+      embedUrl: ""
+    },
+    {
+      ar: "الجزائر العاصمة – الكاليتوس",
+      fr: "Alger – Les Eucalyptus",
+      phone: "0550409040",
+      whatsapp: true,
+      mapsQuery: "ZIT DIESEL Les Eucalyptus Alger",
+      mapsUrl: "",
+      embedUrl: ""
+    }
+  ],
+
+  text: {
+    ar: {
+      langLabel: "عربي",
+      heroBadge: "شريككم في عالم السيارات",
+      heroDesc: "مؤسسة متخصصة في إصلاح وضبط أنظمة حقن الديزل للسيارات والشاحنات، باستخدام تجهيزات حديثة وفريق تقني متخصص.",
+      since: "منذ",
+      branchesCount: "فروع",
+      heroCall: "اتصل بنا",
+      heroLoc: "مواقعنا",
+      phonesTitle: "أرقام الهواتف",
+      socialTitle: "روابط التواصل",
+      branchesTitle: "Nos agences – مواقعنا",
+      share: "مشاركة",
+      copy: "نسخ الرابط",
+      qr: "رمز QR",
+      footerCopy: "جميع الحقوق محفوظة",
+      call: "اتصال",
+      whatsapp: "واتساب",
+      viewMap: "Voir sur Google Maps",
+      directions: "Itinéraire",
+      mapFallback: "Google Maps",
+      qrModalTitle: "امسح رمز QR",
+      shareToast: "تمت المشاركة",
+      copyToast: "تم نسخ الرابط",
+      shareFallbackCopy: "تم نسخ الرابط"
+    },
+    fr: {
+      langLabel: "Français",
+      heroBadge: "Votre allié auto",
+      heroDesc: "Entreprise spécialisée dans la réparation et le réglage des systèmes d’injection diesel pour voitures et camions, avec des équipements modernes et une équipe technique qualifiée.",
+      since: "Depuis",
+      branchesCount: "agences",
+      heroCall: "Appelez-nous",
+      heroLoc: "Nos agences",
+      phonesTitle: "Numéros de téléphone",
+      socialTitle: "Réseaux sociaux",
+      branchesTitle: "Nos agences – مواقعنا",
+      share: "Partager",
+      copy: "Copier le lien",
+      qr: "QR Code",
+      footerCopy: "Tous droits réservés",
+      call: "Appel",
+      whatsapp: "WhatsApp",
+      viewMap: "Voir sur Google Maps",
+      directions: "Itinéraire",
+      mapFallback: "Google Maps",
+      qrModalTitle: "Scannez le QR code",
+      shareToast: "Partagé",
+      copyToast: "Lien copié",
+      shareFallbackCopy: "Lien copié"
+    }
+  }
+};
+
+/* ============================================================
+   APP LOGIC
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  /* ---- Language state ---- */
+  var currentLang = "ar";
+  try {
+    var saved = localStorage.getItem("zit_lang");
+    if (saved === "ar" || saved === "fr") currentLang = saved;
+  } catch (e) { /* ignore */ }
+
+  /* ---- Helpers ---- */
+  function t(key) {
+    return CONFIG.text[currentLang][key] || key;
+  }
+
+  function getBranchName(b) {
+    return currentLang === "ar" ? b.ar : b.fr;
+  }
+
+  /* Normalize phone to international: remove leading 0, prepend 213 */
+  function toInternational(phone) {
+    var digits = phone.replace(/\D/g, "");
+    if (digits.charAt(0) === "0") digits = digits.slice(1);
+    return "213" + digits;
+  }
+
+  /* Format for display: e.g. 0662 06 74 47 */
+  function formatPhone(phone) {
+    var d = phone.replace(/\D/g, "");
+    if (d.length === 10) {
+      return d.slice(0,4) + " " + d.slice(4,6) + " " + d.slice(6,8) + " " + d.slice(8,10);
+    }
+    return phone;
+  }
+
+  function buildMapsQuery(q) {
+    return encodeURIComponent(q || "");
+  }
+
+  /* ---- Render language switcher ---- */
+  function updateLangButtons() {
+    var bAr = document.getElementById("btn-ar");
+    var bFr = document.getElementById("btn-fr");
+    if (currentLang === "ar") {
+      bAr.classList.add("active");
+      bFr.classList.remove("active");
+    } else {
+      bFr.classList.add("active");
+      bAr.classList.remove("active");
+    }
+  }
+
+  /* ---- Render Hero ---- */
+  function renderHero() {
+    var logoRing = document.getElementById("logo-ring");
+    if (CONFIG.logo) {
+      logoRing.innerHTML = '<img src="' + CONFIG.logo + '" alt="' + CONFIG.name + '">';
+    } else {
+      logoRing.innerHTML = '<span class="logo-placeholder">ZD</span>';
+    }
+
+    document.getElementById("hero-badge").textContent = t("heroBadge");
+    document.getElementById("hero-desc").textContent = t("heroDesc");
+
+    var sinceText = t("since") + " " + CONFIG.year;
+    document.getElementById("badge-year-text").textContent = sinceText;
+
+    var brCount = CONFIG.branches.length;
+    var brText = brCount + " " + t("branchesCount");
+    document.getElementById("badge-branches-text").textContent = brText;
+
+    document.getElementById("hero-call-text").textContent = t("heroCall");
+    document.getElementById("hero-loc-text").textContent = t("heroLoc");
+
+    /* Section titles */
+    document.getElementById("phones-title").textContent = t("phonesTitle");
+    document.getElementById("social-title").textContent = t("socialTitle");
+    /* branches title is fixed bilingual per spec */
+    document.getElementById("branches-title").textContent = "Nos agences – مواقعنا";
+
+    /* Share labels */
+    document.getElementById("share-text").textContent = t("share");
+    document.getElementById("copy-text").textContent = t("copy");
+    document.getElementById("qr-text").textContent = t("qr");
+    document.getElementById("qr-modal-title").textContent = t("qrModalTitle");
+  }
+
+  /* ---- Render Phones ---- */
+  function renderPhones() {
+    var list = document.getElementById("phones-list");
+    list.innerHTML = "";
+    CONFIG.branches.forEach(function (b, i) {
+      var intl = toInternational(b.phone);
+      var display = formatPhone(b.phone);
+
+      var card = document.createElement("div");
+      card.className = "phone-card fade-in";
+      card.style.transitionDelay = (0.05 * i) + "s";
+
+      var info = document.createElement("div");
+      info.className = "phone-info";
+      info.innerHTML = '<div class="phone-branch-name">' + getBranchName(b) + '</div>' +
+                       '<div class="phone-number">' + display + '</div>';
+
+      var actions = document.createElement("div");
+      actions.className = "phone-actions";
+
+      /* Call button */
+      var callBtn = document.createElement("a");
+      callBtn.href = "tel:+" + intl;
+      callBtn.className = "icon-btn icon-btn-call";
+      callBtn.setAttribute("aria-label", t("call") + " " + getBranchName(b));
+      callBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+      actions.appendChild(callBtn);
+
+      /* WhatsApp button */
+      if (b.whatsapp) {
+        var waBtn = document.createElement("a");
+        waBtn.href = "https://wa.me/" + intl;
+        waBtn.target = "_blank";
+        waBtn.rel = "noopener";
+        waBtn.className = "icon-btn icon-btn-wa";
+        waBtn.setAttribute("aria-label", t("whatsapp") + " " + getBranchName(b));
+        waBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.846L.057 23.999l6.305-1.654A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.985 0-3.84-.54-5.434-1.482l-.39-.23-4.036 1.058 1.078-3.933-.25-.404A9.877 9.877 0 0 1 2.106 12c0-5.462 4.432-9.894 9.894-9.894 5.461 0 9.894 4.432 9.894 9.894s-4.433 9.894-9.894 9.894z"/></svg>';
+        actions.appendChild(waBtn);
+      }
+
+      card.appendChild(info);
+      card.appendChild(actions);
+      list.appendChild(card);
+    });
+  }
+
+  /* ---- Render Social Links ---- */
+  function renderSocial() {
+    var grid = document.getElementById("social-grid");
+    grid.innerHTML = "";
+
+    var links = CONFIG.links;
+
+    /* Website — full width yellow tile */
+    if (links.website) {
+      var web = document.createElement("a");
+      web.href = links.website;
+      web.target = "_blank";
+      web.rel = "noopener";
+      web.className = "social-tile tile-website";
+      web.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>' + links.website.replace(/^https?:\/\//, "").replace(/\/$/, "") + '</span>';
+      grid.appendChild(web);
+    }
+
+    /* Facebook */
+    if (links.facebook) {
+      var fb = document.createElement("a");
+      fb.href = links.facebook;
+      fb.target = "_blank";
+      fb.rel = "noopener";
+      fb.className = "social-tile tile-facebook";
+      fb.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Facebook</span>';
+      grid.appendChild(fb);
+    }
+
+    /* Instagram */
+    if (links.instagram) {
+      var ig = document.createElement("a");
+      ig.href = links.instagram;
+      ig.target = "_blank";
+      ig.rel = "noopener";
+      ig.className = "social-tile tile-instagram";
+      ig.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span>';
+      grid.appendChild(ig);
+    }
+
+    /* TikTok */
+    if (links.tiktok) {
+      var tt = document.createElement("a");
+      tt.href = links.tiktok;
+      tt.target = "_blank";
+      tt.rel = "noopener";
+      tt.className = "social-tile tile-tiktok";
+      tt.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok</span>';
+      grid.appendChild(tt);
+    }
+
+    /* LinkedIn — only if URL provided */
+    if (links.linkedin) {
+      var li = document.createElement("a");
+      li.href = links.linkedin;
+      li.target = "_blank";
+      li.rel = "noopener";
+      li.className = "social-tile tile-linkedin";
+      li.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span>';
+      grid.appendChild(li);
+    }
+  }
+
+  /* ---- Render Branches & Maps ---- */
+  function renderBranches() {
+    var list = document.getElementById("branches-list");
+    list.innerHTML = "";
+
+    CONFIG.branches.forEach(function (b, i) {
+      var intl = toInternational(b.phone);
+      var display = formatPhone(b.phone);
+      var name = getBranchName(b);
+      var qEncoded = buildMapsQuery(b.mapsQuery);
+
+      /* Determine map URLs */
+      var embedSrc = b.embedUrl || ("https://www.google.com/maps?q=" + qEncoded + "&z=13&output=embed");
+      var viewUrl = b.mapsUrl || ("https://www.google.com/maps/search/?api=1&query=" + qEncoded);
+      var dirUrl = "https://www.google.com/maps/dir/?api=1&destination=" + qEncoded;
+
+      var card = document.createElement("div");
+      card.className = "branch-card fade-in";
+      card.style.transitionDelay = (0.06 * i) + "s";
+
+      /* Map */
+      var mapWrap = document.createElement("div");
+      mapWrap.className = "map-wrap";
+      mapWrap.innerHTML =
+        '<div class="map-fallback">' + t("mapFallback") + '</div>' +
+        '<iframe src="' + embedSrc + '" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="' + name + '"></iframe>';
+
+      /* Body */
+      var body = document.createElement("div");
+      body.className = "branch-body";
+      body.innerHTML =
+        '<div class="branch-name">' + name + '</div>' +
+        '<div class="branch-phone">' + display + '</div>';
+
+      var btns = document.createElement("div");
+      btns.className = "branch-btns";
+
+      /* View on Google Maps */
+      var viewBtn = document.createElement("a");
+      viewBtn.href = viewUrl;
+      viewBtn.target = "_blank";
+      viewBtn.rel = "noopener";
+      viewBtn.className = "btn btn-sm-yellow";
+      viewBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>' + t("viewMap") + '</span>';
+      btns.appendChild(viewBtn);
+
+      /* Directions */
+      var dirBtn = document.createElement("a");
+      dirBtn.href = dirUrl;
+      dirBtn.target = "_blank";
+      dirBtn.rel = "noopener";
+      dirBtn.className = "btn btn-sm-dark";
+      dirBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span>' + t("directions") + '</span>';
+      btns.appendChild(dirBtn);
+
+      /* Call */
+      var callBtn = document.createElement("a");
+      callBtn.href = "tel:+" + intl;
+      callBtn.className = "btn btn-sm-call";
+      callBtn.setAttribute("aria-label", t("call") + " " + name);
+      callBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>' + t("call") + '</span>';
+      btns.appendChild(callBtn);
+
+      body.appendChild(btns);
+      card.appendChild(mapWrap);
+      card.appendChild(body);
+      list.appendChild(card);
+    });
+  }
+
+  /* ---- Footer ---- */
+  function renderFooter() {
+    var yr = new Date().getFullYear();
+    var copy = "© " + yr + " " + CONFIG.name + " — " + t("footerCopy");
+    document.getElementById("footer-copy").textContent = copy;
+  }
+
+  /* ---- Toast ---- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2200);
+  }
+
+  /* ---- Share ---- */
+  function handleShare() {
+    var url = window.location.href;
+    if (navigator.share) {
+      navigator.share({ title: CONFIG.name, url: url }).catch(function () {});
+    } else {
+      copyToClipboard(url);
+    }
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(t("copyToast"));
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(t("copyToast"));
+    } catch (e) {
+      showToast(t("shareFallbackCopy"));
+    }
+  }
+
+  /* ---- QR Modal ---- */
+  function openQrModal() {
+    var modal = document.getElementById("qr-modal");
+    var container = document.getElementById("qr-container");
+    var urlEl = document.getElementById("qr-url");
+    var url = window.location.href;
+
+    container.innerHTML = "";
+    urlEl.textContent = url;
+
+    if (typeof QRCode !== "undefined") {
+      new QRCode(container, {
+        text: url,
+        width: 200,
+        height: 200,
+        colorDark: "#0b0b0b",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      container.innerHTML = '<p style="font-size:13px;color:#737373;">QR library not loaded.</p>';
+    }
+
+    modal.classList.add("open");
+  }
+
+  function closeQrModal() {
+    document.getElementById("qr-modal").classList.remove("open");
+  }
+
+  /* ---- Fade-in on scroll ---- */
+  function initFadeIn() {
+    var els = document.querySelectorAll(".fade-in");
+    if ("IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+      els.forEach(function (el) { obs.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add("visible"); });
+    }
+  }
+
+  /* ---- Render everything ---- */
+  function renderAll() {
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+    updateLangButtons();
+    renderHero();
+    renderPhones();
+    renderSocial();
+    renderBranches();
+    renderFooter();
+
+    /* Re-observe fade-in elements */
+    setTimeout(initFadeIn, 50);
+  }
+
+  /* ---- Language switching ---- */
+  function switchLang(lang) {
+    if (lang === currentLang) return;
+    currentLang = lang;
+    try { localStorage.setItem("zit_lang", lang); } catch (e) { /* ignore */ }
+    renderAll();
+  }
+
+  /* ---- Event listeners ---- */
+  function bindEvents() {
+    document.getElementById("btn-ar").addEventListener("click", function () { switchLang("ar"); });
+    document.getElementById("btn-fr").addEventListener("click", function () { switchLang("fr"); });
+
+    document.getElementById("btn-share").addEventListener("click", handleShare);
+
+    document.getElementById("btn-copy").addEventListener("click", function () {
+      copyToClipboard(window.location.href);
+    });
+
+    document.getElementById("btn-qr").addEventListener("click", openQrModal);
+    document.getElementById("qr-modal-close").addEventListener("click", closeQrModal);
+    document.getElementById("qr-modal").addEventListener("click", function (e) {
+      if (e.target === this) closeQrModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeQrModal();
+    });
+  }
+
+  /* ---- Init ---- */
+  function init() {
+    renderAll();
+    bindEvents();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+</body>
+</html>
